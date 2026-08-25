@@ -117,7 +117,6 @@ export function install(job) {
     } catch {
       // Not loaded yet — that is the normal first-install path.
     }
-    execFileSync('launchctl', ['load', path], { stdio: 'inherit' })
   } else if (scheduler === 'systemd') {
     execFileSync('systemctl', ['--user', 'daemon-reload'], { stdio: 'inherit' })
     execFileSync('systemctl', ['--user', 'enable', '--now', `claude-jobs-${name}.timer`], {
